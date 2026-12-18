@@ -55,7 +55,7 @@ jobs:
           Copy-Item target/release/hive.exe dist/hive.exe
           Copy-Item README.md,README.ru.md,LICENSE,THIRD_PARTY_NOTICES.md,CHANGELOG.md dist/
           Compress-Archive -Path dist/* -DestinationPath "hive-${{ matrix.name }}.${{ matrix.archive }}" -Force
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: hive-${{ matrix.name }}
           path: hive-${{ matrix.name }}.${{ matrix.archive }}
@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           tar -C apps/desktop/dist -czf hive-desktop-web-0.1.0.tar.gz .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: hive-desktop-web
           path: hive-desktop-web-0.1.0.tar.gz

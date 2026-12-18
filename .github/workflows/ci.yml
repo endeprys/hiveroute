@@ -59,7 +59,7 @@ jobs:
           ./target/release/hive.exe eval --json | Out-Null
           ./target/release/hive.exe swarm recipes
       - name: Upload CLI artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hive-${{ matrix.os }}
           path: |
@@ -96,7 +96,7 @@ jobs:
       - name: Frontend dependency licences
         working-directory: apps/desktop
         run: pnpm dlx license-checker --summary
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-web-dist
           path: apps/desktop/dist
@@ -136,7 +136,7 @@ jobs:
           format: spdx-json
           output-file: hiveroute.spdx.json
           upload-artifact: false
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: hiveroute-sbom
           path: hiveroute.spdx.json
